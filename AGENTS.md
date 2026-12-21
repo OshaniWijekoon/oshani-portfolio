@@ -1,3 +1,16 @@
+## Getting started
+
+Needs Node.js 20.9 or newer (built on Node 24) and npm. `node_modules` is not included, so install first:
+
+```bash
+npm install      # install dependencies
+npm run dev      # dev server at http://localhost:3000
+npm run build    # production build (also typechecks)
+npm run lint     # eslint
+```
+
+Content lives in `content/site.ts` (home page and footer) and `content/projects/*.mdx` (one file per project); images are in `public/`. See `README.md` for details.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

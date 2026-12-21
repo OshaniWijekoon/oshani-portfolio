@@ -1,0 +1,10 @@
+/* Colour tokens, taken from the Framer template's CSS (--token-* values). */
+@theme {
+  --color-brand: #2a29ff;
+  --color-ink: #171717;
+  --color-muted: rgb(0 0 0 / 0.55);
+  --color-surface: #f6f6f6;
+  --color-line: #e8e8e8;
+  --color-cyan: #29ffff;
+  --color-lime: #9ef34a;
+}

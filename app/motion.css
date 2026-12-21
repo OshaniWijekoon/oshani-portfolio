@@ -1,0 +1,87 @@
+/* Motion: curves and timings recorded from the Framer site (WAAPI + module constants).
+   Springs are Framer/motion springs sampled into linear() (bounce, duration). */
+@theme {
+  --ease-framer: cubic-bezier(0.68, 0, 0.31, 0.91); /* entrances, in-view slides, image zoom */
+  --ease-text: cubic-bezier(0.44, 0, 0.13, 0.96); /* heading line reveal */
+  --ease-accordion: cubic-bezier(0.68, 0, 0.16, 0.97); /* accordion open/close */
+  --ease-nav: cubic-bezier(0.44, 0, 0.56, 1); /* nav link colour */
+  /* spring bounce .2, 400ms: button overlay, arrow rotate */
+  --ease-spring-hover: linear(0, 0.0224, 0.0794, 0.1581, 0.2486, 0.3435, 0.4375, 0.5269, 0.6093, 0.6833, 0.7484, 0.8044, 0.8518, 0.8911, 0.9231, 0.9487, 0.9688, 0.9841, 0.9954, 1.0036, 1.0091, 1.0125, 1.0144, 1.0151, 1.015, 1.0142, 1.0131, 1.0118, 1.0104, 1.0089, 1.0076, 1.0063, 1.0051, 1.0041, 1.0032, 1.0024, 1.0018, 1.0013, 1.0009, 1.0006, 1);
+  /* spring bounce 0, 400ms: paragraph line reveal */
+  --ease-spring-text: linear(0, 0.0229, 0.0788, 0.1532, 0.2361, 0.3208, 0.403, 0.4802, 0.5509, 0.6146, 0.6711, 0.7207, 0.7638, 0.801, 0.8329, 0.8601, 0.8832, 0.9027, 0.9191, 0.9329, 0.9445, 0.9541, 0.9621, 0.9688, 0.9743, 0.9789, 0.9827, 0.9858, 0.9884, 0.9905, 0.9922, 0.9936, 0.9948, 0.9958, 0.9965, 0.9972, 0.9977, 0.9981, 0.9985, 0.9988, 1);
+  /* spring bounce .1, 1200ms: card, service and row fades */
+  --ease-spring-card: linear(0, 0.0198, 0.0698, 0.1386, 0.2176, 0.3007, 0.3835, 0.4629, 0.5372, 0.6051, 0.6662, 0.7203, 0.7677, 0.8086, 0.8438, 0.8735, 0.8986, 0.9195, 0.9367, 0.9509, 0.9623, 0.9716, 0.9789, 0.9848, 0.9893, 0.9928, 0.9954, 0.9974, 0.9989, 0.9999, 1.0006, 1.0011, 1.0013, 1.0015, 1.0015, 1.0015, 1.0014, 1.0013, 1.0012, 1.0011, 1);
+}
+
+/* ── Load intro: the ID card drops in and the lanyard swings into place. Framer runs it on desktop only. ── */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .intro-card {
+    animation: intro-drop 1.5s var(--ease-framer) both;
+  }
+  .intro-lanyard {
+    animation: intro-swing 1.5s var(--ease-framer) both;
+  }
+  .intro-up {
+    animation: intro-up 1.3s var(--ease-framer) both;
+    animation-delay: var(--intro-delay, 0s);
+  }
+}
+
+@keyframes intro-drop {
+  from {
+    opacity: 0.001;
+    transform: translateY(-360px) rotate(14deg) rotateX(43deg) rotateY(28deg);
+  }
+}
+@keyframes intro-swing {
+  from {
+    transform: translateX(-25px) translateY(4px) rotate(var(--lanyard-from, -27deg));
+  }
+}
+@keyframes intro-up {
+  from {
+    opacity: 0.001;
+    transform: translateY(var(--intro-rise, 30px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── In-view reveals: <InView> adds data-inview once an element scrolls into view. `.js` keeps content visible without JS. ── */
+  .js [data-reveal] {
+    transition-property: opacity, translate, scale;
+    transition-duration: var(--reveal-dur, 1s);
+    transition-timing-function: var(--reveal-ease, var(--ease-framer));
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .js [data-reveal]:not([data-inview]) {
+    opacity: var(--reveal-opacity, 0);
+    translate: var(--reveal-x, 0) var(--reveal-y, 0);
+    scale: var(--reveal-scale, 1);
+  }
+
+  /* ── Text effect: words rise line by line (Framer "appear", tokenized by line). ── */
+  .js [data-split] .split-word {
+    transition-property: opacity, translate;
+    transition-duration: var(--split-dur, 0.4s);
+    transition-timing-function: var(--split-ease, var(--ease-text));
+    transition-delay: calc(var(--split-start, 0s) + var(--line, 0) * var(--split-stagger, 0.08s));
+  }
+  .js [data-split]:not([data-inview]) .split-word {
+    opacity: 0.001;
+    translate: 0 var(--split-y, 26px);
+  }
+}
+
+.split-word {
+  display: inline-block;
+}
+
+/* ── Scroll-linked statement: words brighten as the block scrolls through the viewport (--p, set by <ScrollStatement>). ── */
+.scroll-word {
+  opacity: clamp(0.16, calc((var(--p, 1) * (var(--n) + 6) - var(--i)) / 6), 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-word {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,73 @@
+/* Layout: widths, gutters and section rhythm, decided once here. Markup asks for a layout by name. */
+:root {
+  --layout-width-narrow: 550px; /* the ID-card column most sections sit in */
+  --layout-width-page: 900px; /* two-up project grid */
+  --layout-width-wide: 1200px; /* case-study galleries */
+  --layout-gutter: 24px;
+  --layout-section-gap: 160px;
+  --layout-nav-clearance: 120px; /* room for the fixed bottom nav */
+}
+
+@media (max-width: 1199.98px) {
+  :root {
+    --layout-section-gap: 120px;
+  }
+}
+
+@media (max-width: 609.98px) {
+  :root {
+    --layout-gutter: 16px;
+    --layout-section-gap: 88px;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    width: min(100% - var(--layout-gutter) * 2, var(--layout-width-narrow));
+    margin-inline: auto;
+  }
+
+  .container-main {
+    width: min(100% - var(--layout-gutter) * 2, var(--layout-width-page));
+    margin-inline: auto;
+  }
+
+  .container-wide {
+    width: min(100% - var(--layout-gutter) * 2, var(--layout-width-wide));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-top: var(--layout-section-gap);
+  }
+
+  .page-end {
+    padding-bottom: var(--layout-nav-clearance);
+  }
+
+  /* Project cards: one column on phones and tablets, two from Framer's tablet breakpoint up. */
+  .layout-cards {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 810px) {
+    .layout-cards--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Screenshot gallery: masonry columns; --gallery-columns is set per project from its MDX frontmatter. */
+  .layout-gallery {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .layout-gallery > * {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 810px) {
+    .layout-gallery {
+      columns: var(--gallery-columns, 2);
+    }
+  }
+}

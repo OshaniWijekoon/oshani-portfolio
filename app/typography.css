@@ -1,0 +1,80 @@
+/* Type scale from the Framer template's text presets (Manrope 600, tight tracking). */
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 70px;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
+
+  --text-title: 50px;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-lead: 24px;
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.04em;
+
+  --text-body: 17px;
+  --text-body--line-height: 1.45;
+  --text-body--letter-spacing: -0.02em;
+
+  --text-small: 14px;
+  --text-small--line-height: 1.3;
+  --text-small--letter-spacing: -0.03em;
+}
+
+/* Framer's phone breakpoint */
+@media (max-width: 609.98px) {
+  :root {
+    --text-display: 48px;
+    --text-title: 34px;
+    --text-lead: 22px;
+    --text-body: 15px;
+  }
+}
+
+@layer components {
+  /* Case-study body from MDX: lead paragraph large and dark, the rest muted. */
+  .prose-case {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
+    color: var(--color-muted);
+  }
+  .prose-case > p:first-child {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--text-lead--letter-spacing);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .prose-case h2,
+  .prose-case h3 {
+    margin-top: 40px;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    letter-spacing: var(--text-lead--letter-spacing);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .prose-case ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .prose-case li {
+    border-radius: 999px;
+    background: var(--color-surface);
+    padding: 8px 16px;
+    font-size: var(--text-small);
+    color: var(--color-ink);
+  }
+  .prose-case a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
