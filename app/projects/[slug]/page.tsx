@@ -47,7 +47,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         }
       >
         <div className="relative aspect-[532/364] overflow-hidden rounded-[42px]">
-          <Image src={project.cover} alt={project.title} fill priority sizes="(min-width: 600px) 534px, 100vw" className="object-cover" />
+          <Image
+            src={project.cover}
+            alt={project.title}
+            fill
+            priority
+            sizes="(min-width: 600px) 534px, 100vw"
+            style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined}
+            className="object-cover"
+          />
         </div>
         {project.details && (
           <ul className="mt-1 flex flex-col gap-1">

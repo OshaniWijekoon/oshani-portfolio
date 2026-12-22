@@ -17,6 +17,7 @@ export function ProjectCard({ project, className = "", sizes }: Props) {
           alt=""
           fill
           sizes={sizes}
+          style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined}
           className="object-cover transition-transform duration-400 ease-spring-hover group-hover:scale-105"
         />
       </div>

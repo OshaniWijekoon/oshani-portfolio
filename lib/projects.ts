@@ -7,6 +7,7 @@ export type ProjectMeta = {
   subtitle?: string;
   order: number;
   cover: string;
+  coverPosition?: string;
   summary?: string;
   /** false lists the project as a card without its own page */
   caseStudy?: boolean;
